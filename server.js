@@ -6,7 +6,10 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://kundan6821_db_user:kundan123@cluster.d84a87x.mongodb.net/ecommerce';
 
-mongoose.connect(MONGODB_URI).then(() => console.log('Connected to MongoDB'));
+mongoose.connect(MONGODB_URI).then(() => {
+  console.log('Connected to MongoDB');
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+});
 
 app.get('/', async (req, res) => {
   try {
@@ -44,5 +47,3 @@ app.get('/', async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
